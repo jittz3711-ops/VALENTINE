@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine?</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+}
+
+.hearts{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+.heart{
+  position:absolute;
+  bottom:-20px;
+  opacity:.45;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:0}
+  20%{opacity:.45}
+  100%{transform:translateY(-110vh) scale(1.5);opacity:0}
+}
+
+.container{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.small-text{
+  font-family:'Dancing Script',cursive;
+  font-size:16px;
+  margin-bottom:8px;
+}
+
+.big-text{
+  font-family:'Dancing Script',cursive;
+  font-size:42px;
+  margin-bottom:35px;
+  font-weight:600;
+}
+
+.buttons{
+  position:relative;
+  width:90vw;
+  max-width:420px;
+  height:200px;
+}
+
+button{
+  height:50px;
+  border-radius:40px;
+  border:none;
+  cursor:pointer;
+  font-size:15px;
+  transition:.3s;
+}
+
+#yesBtn{
+  background:#ff4d6d;
+  color:white;
+  position:absolute;
+  left:0;
+  top:0;
+  padding:0 30px;
+}
+
+#noBtn{
+  background:white;
+  color:#ff4d6d;
+  border:2px solid #ff4d6d;
+  position:absolute;
+  right:0;
+  top:0;
+  width:170px;
+}
+
+.glow{
+  box-shadow:0 0 25px rgba(255,77,109,.9),
+             0 0 50px rgba(255,77,109,.6);
+}
+
+/* burst hearts */
+.burst-heart{
+  position:fixed;
+  pointer-events:none;
+  animation:burstMove 900ms ease-out forwards;
+}
+@keyframes burstMove{
+  to{ transform:translate(var(--x),var(--y)) scale(.6); opacity:0; }
+}
+
+/* fireworks */
+.firework{
+  position:fixed;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  pointer-events:none;
+  animation:explode 1.6s ease-out forwards;
+}
+@keyframes explode{
+  0%{transform:translate(0,0);opacity:1}
+  100%{transform:translate(var(--x),var(--y));opacity:0}
+}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+  <div class="small-text">hey siri 🤍 i want to ask you something....</div>
+  <div class="big-text">Will you be my Valentine ??</div>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
